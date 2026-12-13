@@ -1,7 +1,6 @@
 package com.example.ui.theme
 
 import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -11,50 +10,55 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val CanteenDarkColorScheme = darkColorScheme(
-    primary = FlameOrange,
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFF4E260E),
-    onPrimaryContainer = Color(0xFFFFDCC2),
-    secondary = AmberGlow,
-    onSecondary = Color.Black,
-    secondaryContainer = Color(0xFF423214),
-    onSecondaryContainer = Color(0xFFFFE082),
-    background = CharcoalDark,
-    onBackground = WarmIvory,
-    surface = CharcoalSurface,
-    onSurface = WarmIvory,
-    surfaceVariant = CharcoalVariant,
-    onSurfaceVariant = WarmGrey,
-    outline = CharcoalBorder,
-    error = Color(0xFFFF5252),
+private val CanteenLightColorScheme = lightColorScheme(
+    primary = SunnyYellow,
+    onPrimary = InkBlack,
+    primaryContainer = WarmHighlightBg,
+    onPrimaryContainer = InkBlack,
+    secondary = MintGreen,
+    onSecondary = Color.White,
+    secondaryContainer = MintBg,
+    onSecondaryContainer = InkBlack,
+    tertiary = CoralOrange,
+    onTertiary = Color.White,
+    tertiaryContainer = CoralBg,
+    onTertiaryContainer = InkBlack,
+    background = CreamBg,
+    onBackground = InkBlack,
+    surface = CreamSurface,
+    onSurface = InkBlack,
+    surfaceVariant = SoftBeige,
+    onSurfaceVariant = MutedText,
+    outline = OutlineBlack,
+    outlineVariant = SubtleOutline,
+    error = NonVegRed,
     onError = Color.White
 )
 
-private val CanteenLightColorScheme = lightColorScheme(
-    primary = FlameOrangeDark,
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFFFDCC2),
-    onPrimaryContainer = Color(0xFF381400),
-    secondary = Color(0xFFC77700),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFFFE082),
-    onSecondaryContainer = Color(0xFF261900),
-    background = Color(0xFFFAF6F2),
-    onBackground = Color(0xFF1F1A17),
-    surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF1F1A17),
-    surfaceVariant = Color(0xFFF0E7DF),
-    onSurfaceVariant = Color(0xFF52453C),
-    outline = Color(0xFFD3C5BA),
-    error = Color(0xFFB00020),
+private val CanteenDarkColorScheme = darkColorScheme(
+    primary = SunnyYellow,
+    onPrimary = InkBlack,
+    primaryContainer = Color(0xFF4A3800),
+    onPrimaryContainer = Color(0xFFFFE699),
+    secondary = MintGreen,
+    onSecondary = InkBlack,
+    secondaryContainer = Color(0xFF0E3D2A),
+    onSecondaryContainer = MintBg,
+    background = Color(0xFF161512),
+    onBackground = Color(0xFFFDFBF0),
+    surface = Color(0xFF211F1B),
+    onSurface = Color(0xFFFDFBF0),
+    surfaceVariant = Color(0xFF2D2A24),
+    onSurfaceVariant = Color(0xFFB5B0A4),
+    outline = Color(0xFF4A463D),
+    error = Color(0xFFFF5252),
     onError = Color.White
 )
 
 @Composable
 fun MyApplicationTheme(
-    darkTheme: Boolean = true, // Default to deep warm canteen food aesthetic
-    dynamicColor: Boolean = false, // Preserve restaurant branding colors
+    darkTheme: Boolean = false, // Warm cream & crisp ink-outline aesthetic
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

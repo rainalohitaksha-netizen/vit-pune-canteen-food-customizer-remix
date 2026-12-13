@@ -47,9 +47,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import com.example.data.model.RestaurantOrder
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.WarmIvory
+import com.example.ui.theme.CoralBg
+import com.example.ui.theme.CreamBg
+import com.example.ui.theme.InkBlack
+import com.example.ui.theme.NonVegRed
+import com.example.ui.theme.OutlineBlack
+import com.example.ui.theme.SunnyYellow
+import com.example.ui.theme.WarmHighlightBg
 import java.util.Locale
 
 @Composable
@@ -79,9 +87,10 @@ fun AdminPriceAdjustmentDialog(
             modifier = Modifier
                 .fillMaxWidth(0.95f)
                 .testTag("admin_price_adjustment_dialog"),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            shape = RoundedCornerShape(24.dp),
+            border = BorderStroke(2.dp, OutlineBlack),
+            colors = CardDefaults.cardColors(containerColor = CreamBg),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -99,33 +108,34 @@ fun AdminPriceAdjustmentDialog(
                         Box(
                             modifier = Modifier
                                 .size(40.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(FlameOrange.copy(alpha = 0.2f)),
+                                .clip(CircleShape)
+                                .background(SunnyYellow)
+                                .border(1.5.dp, OutlineBlack, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CurrencyRupee,
                                 contentDescription = null,
-                                tint = FlameOrange,
-                                modifier = Modifier.size(22.dp)
+                                tint = InkBlack,
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
                                 text = "Set Customization Price",
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = WarmIvory
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black),
+                                color = InkBlack
                             )
                             Text(
                                 text = "Order #${order.orderNumber} • ${order.customerName}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.secondary
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close", tint = Color.Gray)
+                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close", tint = InkBlack)
                     }
                 }
 
@@ -175,13 +185,13 @@ fun AdminPriceAdjustmentDialog(
                                             style = MaterialTheme.typography.bodyMedium.copy(
                                                 fontWeight = FontWeight.Bold
                                             ),
-                                            color = WarmIvory
+                                            color = InkBlack
                                         )
                                     }
                                     Text(
                                         text = "₹${item.totalPrice.toInt()}",
                                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                                        color = WarmIvory
+                                        color = InkBlack
                                     )
                                 }
 
@@ -202,15 +212,16 @@ fun AdminPriceAdjustmentDialog(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(6.dp))
-                                            .background(Color(0xFF4A1010))
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(CoralBg)
+                                            .border(1.dp, NonVegRed, RoundedCornerShape(8.dp))
                                             .padding(horizontal = 8.dp, vertical = 4.dp)
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(
                                                 imageVector = Icons.Default.Block,
                                                 contentDescription = null,
-                                                tint = Color(0xFFFF8A80),
+                                                tint = NonVegRed,
                                                 modifier = Modifier.size(14.dp)
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
@@ -218,7 +229,7 @@ fun AdminPriceAdjustmentDialog(
                                                 text = "Exclude: ${item.dislikedIngredients.joinToString(", ")}",
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     fontWeight = FontWeight.Bold,
-                                                    color = Color(0xFFFF8A80)
+                                                    color = NonVegRed
                                                 )
                                             )
                                         }
@@ -231,23 +242,24 @@ fun AdminPriceAdjustmentDialog(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(6.dp))
-                                            .background(Color(0xFF332508))
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(WarmHighlightBg)
+                                            .border(1.dp, OutlineBlack, RoundedCornerShape(8.dp))
                                             .padding(horizontal = 8.dp, vertical = 4.dp)
                                     ) {
                                         Row(verticalAlignment = Alignment.Top) {
                                             Icon(
                                                 imageVector = Icons.Default.EditNote,
                                                 contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.secondary,
+                                                tint = InkBlack,
                                                 modifier = Modifier.size(16.dp)
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Text(
                                                 text = "Chef Note: \"${item.chefNote}\"",
                                                 style = MaterialTheme.typography.labelSmall.copy(
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = MaterialTheme.colorScheme.secondary
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = InkBlack
                                                 )
                                             )
                                         }
@@ -275,7 +287,7 @@ fun AdminPriceAdjustmentDialog(
                     Text(
                         text = "₹${String.format(Locale.getDefault(), "%.2f", order.subtotal)}",
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                        color = WarmIvory
+                        color = InkBlack
                     )
                 }
 
@@ -290,19 +302,21 @@ fun AdminPriceAdjustmentDialog(
                     },
                     label = { Text("New Customized Subtotal (₹)") },
                     leadingIcon = {
-                        Icon(imageVector = Icons.Default.CurrencyRupee, contentDescription = null, tint = FlameOrange)
+                        Icon(imageVector = Icons.Default.CurrencyRupee, contentDescription = null, tint = InkBlack)
                     },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("admin_price_input"),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = FlameOrange,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedTextColor = WarmIvory,
-                        unfocusedTextColor = WarmIvory
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        focusedBorderColor = OutlineBlack,
+                        unfocusedBorderColor = OutlineBlack,
+                        focusedTextColor = InkBlack,
+                        unfocusedTextColor = InkBlack
                     )
                 )
 
@@ -318,12 +332,14 @@ fun AdminPriceAdjustmentDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("admin_price_note_input"),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = FlameOrange,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedTextColor = WarmIvory,
-                        unfocusedTextColor = WarmIvory
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        focusedBorderColor = OutlineBlack,
+                        unfocusedBorderColor = OutlineBlack,
+                        focusedTextColor = InkBlack,
+                        unfocusedTextColor = InkBlack
                     )
                 )
 
@@ -331,8 +347,8 @@ fun AdminPriceAdjustmentDialog(
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = errorMsg ?: "",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFFFF8A80)
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = NonVegRed
                     )
                 }
 
@@ -351,21 +367,26 @@ fun AdminPriceAdjustmentDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
+                        .height(50.dp)
                         .testTag("send_price_proposal_btn"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = FlameOrange)
+                    shape = CircleShape,
+                    border = BorderStroke(1.5.dp, OutlineBlack),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = SunnyYellow,
+                        contentColor = InkBlack
+                    )
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Send,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = Color.White
+                        tint = InkBlack
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = "Send Price Proposal to Customer",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
+                        color = InkBlack
                     )
                 }
             }

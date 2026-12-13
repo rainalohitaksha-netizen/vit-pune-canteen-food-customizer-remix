@@ -2,26 +2,50 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val FlameOrange = Color(0xFFFF6D00)
-val FlameOrangeDark = Color(0xFFD84315)
-val AmberGlow = Color(0xFFFFB300)
-val CharcoalDark = Color(0xFF121110)
-val CharcoalSurface = Color(0xFF1E1B19)
-val CharcoalCard = Color(0xFF262220)
-val CharcoalVariant = Color(0xFF332D29)
-val CharcoalBorder = Color(0xFF4A403A)
+// Screenshot-inspired Playful Crisp-Outline Palette (Warm Cream & Golden Yellow)
+val CreamBg = Color(0xFFFDFBF0)
+val CreamSurface = Color(0xFFFFFFFF)
+val SoftBeige = Color(0xFFF6F1DF)
+val WarmHighlightBg = Color(0xFFFFF6D6)
 
-val WarmIvory = Color(0xFFFBF4EE)
-val WarmGrey = Color(0xFFB5ACA5)
-val MutedGrey = Color(0xFF7D746D)
+val InkBlack = Color(0xFF1A1A1A)
+val MutedText = Color(0xFF6E6B63)
+val OutlineBlack = Color(0xFF1A1A1A)
+val SubtleOutline = Color(0xFFDCD6C4)
 
-val VegGreen = Color(0xFF2E7D32)
-val VegGreenContainer = Color(0xFF1B5E20)
-val NonVegRed = Color(0xFFD32F2F)
-val NonVegRedContainer = Color(0xFFB71C1C)
+val SunnyYellow = Color(0xFFFFC619)
+val SunnyYellowDark = Color(0xFFE5AE00)
 
-val WaitlistAmber = Color(0xFFFF9100)
-val WaitlistAmberBg = Color(0xFF3A2505)
+val MintGreen = Color(0xFF26B881)
+val MintBg = Color(0xFFE7F8F0)
 
-val SuccessGreen = Color(0xFF00C853)
-val CardHighlight = Color(0xFF3A312C)
+val CoralOrange = Color(0xFFFF6B35)
+val CoralBg = Color(0xFFFFEAE5)
+
+val SkyBlue = Color(0xFF3B9AE1)
+val SkyBg = Color(0xFFEBF5FF)
+
+// Semantic / Legacy-compatible tokens mapped to high-contrast light-theme values
+val FlameOrange = SunnyYellow
+val FlameOrangeDark = CoralOrange
+val AmberGlow = SunnyYellow
+val CharcoalDark = CreamBg
+val CharcoalSurface = CreamSurface
+val CharcoalCard = CreamSurface
+val CharcoalVariant = SoftBeige
+val CharcoalBorder = OutlineBlack
+
+val WarmIvory = InkBlack
+val WarmGrey = MutedText
+val MutedGrey = MutedText
+
+val VegGreen = Color(0xFF1E8E5A)
+val VegGreenContainer = MintBg
+val NonVegRed = Color(0xFFD93829)
+val NonVegRedContainer = CoralBg
+
+val WaitlistAmber = Color(0xFFD97706)
+val WaitlistAmberBg = Color(0xFFFFF3CD)
+
+val SuccessGreen = MintGreen
+val CardHighlight = WarmHighlightBg

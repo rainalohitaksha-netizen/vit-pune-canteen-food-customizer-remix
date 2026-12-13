@@ -2,13 +2,16 @@ package com.example.data.model
 
 enum class MenuCategory(val title: String, val iconName: String) {
     ALL("All Items", "Restaurant"),
-    PUNERI_NASHTA("Nashta & Snacks", "BakeryDining"),
-    SANDWICH_MAGGI("Sandwich & Maggi", "Fastfood"),
-    MEALS_THALI("Student Meals & Thali", "DinnerDining"),
+    DRINKS("Drinks", "LocalCafe"),
+    BREAKFAST("Breakfast", "BakeryDining"),
     SOUTH_INDIAN("South Indian", "BreakfastDining"),
-    RICE_NOODLES("Rice & Noodles", "RamenDining"),
-    BEVERAGES("Chai & Cold Coffee", "LocalCafe"),
-    SWEETS("Desserts", "Icecream")
+    SNACKS("Snacks", "Fastfood"),
+    CHINESE("Chinese", "RamenDining"),
+    SIDES("Sides", "Tapas"),
+    MAIN_COURSE("Main Course", "DinnerDining"),
+    INDIAN_BREADS("Indian Breads", "BakeryDining"),
+    RICE("Rice", "RiceBowl"),
+    THALI("Thali", "DinnerDining")
 }
 
 data class MenuItem(

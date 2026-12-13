@@ -24,7 +24,7 @@ class ExampleRobolectricTest {
     fun `read string from context`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val appName = context.getString(R.string.app_name)
-        assertEquals("VIT Canteen", appName)
+        assertEquals("VIT Canteen Remix", appName)
     }
 
     @Test
@@ -33,7 +33,7 @@ class ExampleRobolectricTest {
         assertTrue("Menu should contain canteen items", items.isNotEmpty())
         assertTrue("Menu should contain Misal Pav", items.any { it.name.contains("Misal", ignoreCase = true) })
         assertTrue("Menu should contain Vada Pav", items.any { it.name.contains("Vada Pav", ignoreCase = true) })
-        assertTrue("Menu should contain Thick Cold Coffee", items.any { it.name.contains("Cold Coffee", ignoreCase = true) })
+        assertTrue("Menu should contain Hot Coffee", items.any { it.name.contains("Hot Coffee", ignoreCase = true) })
         assertTrue("Menu should contain Student Thali", items.any { it.name.contains("Thali", ignoreCase = true) })
     }
 

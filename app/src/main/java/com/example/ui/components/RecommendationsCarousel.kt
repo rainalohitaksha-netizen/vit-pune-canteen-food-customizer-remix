@@ -45,8 +45,12 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.data.model.MenuItem
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.WarmIvory
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import com.example.ui.theme.InkBlack
+import com.example.ui.theme.OutlineBlack
+import com.example.ui.theme.SunnyYellow
+import com.example.ui.theme.WarmHighlightBg
 import java.util.Calendar
 
 @Composable
@@ -61,19 +65,19 @@ fun RecommendationsSection(
     val (timeSlotTitle, timeSlotSubtitle, recommendedItemIds) = remember(currentHour) {
         when {
             currentHour in 7..11 -> Triple(
-                "Fresh Morning Nashta",
-                "Warm Puneri breakfast favorites to start college day",
-                listOf("vit_snack_01", "vit_snack_02", "vit_snack_03", "vit_snack_04", "vit_bev_02")
+                "Fresh Morning Breakfast",
+                "Warm Pohe, Idli Sambar & Kadak Chai to start college day",
+                listOf("vit_brk_01", "vit_brk_04", "vit_snack_01", "vit_snack_02", "vit_bev_02")
             )
             currentHour in 12..16 -> Triple(
                 "Campus Lunch Specials",
-                "Hearty thalis, combo meals & hot rice bowls",
-                listOf("vit_meal_01", "vit_meal_02", "vit_meal_04", "vit_snack_09", "vit_bev_01")
+                "Hearty thalis, veg biryani & hot South Indian dosas",
+                listOf("vit_meal_01", "vit_thl_03", "vit_rice_07", "vit_si_02", "vit_bev_01")
             )
             else -> Triple(
                 "Evening Canteen Bites & Chai",
-                "Crispy snacks, sandwiches & refreshing coolers",
-                listOf("vit_snack_01", "vit_snack_02", "vit_snack_06", "vit_bev_01", "vit_bev_02")
+                "Crispy snacks, sandwiches, Maggie & hot tea/coffee",
+                listOf("vit_snack_01", "vit_snack_02", "vit_ff_01", "vit_snk_05", "vit_bev_02")
             )
         }
     }
@@ -102,19 +106,16 @@ fun RecommendationsSection(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(30.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(
-                            Brush.linearGradient(
-                                listOf(FlameOrange.copy(alpha = 0.3f), FlameOrange.copy(alpha = 0.1f))
-                            )
-                        ),
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(SunnyYellow)
+                        .border(1.5.dp, OutlineBlack, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.AutoAwesome,
                         contentDescription = null,
-                        tint = FlameOrange,
+                        tint = InkBlack,
                         modifier = Modifier.size(16.dp)
                     )
                 }
@@ -122,8 +123,8 @@ fun RecommendationsSection(
                 Column {
                     Text(
                         text = timeSlotTitle,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = WarmIvory
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                        color = InkBlack
                     )
                     Text(
                         text = timeSlotSubtitle,
@@ -135,8 +136,9 @@ fun RecommendationsSection(
 
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(Color(0xFF331A00))
+                    .clip(CircleShape)
+                    .background(WarmHighlightBg)
+                    .border(1.dp, OutlineBlack, CircleShape)
                     .padding(horizontal = 8.dp, vertical = 3.dp)
             ) {
                 Text(
@@ -146,7 +148,7 @@ fun RecommendationsSection(
                         fontWeight = FontWeight.Black,
                         letterSpacing = 0.5.sp
                     ),
-                    color = FlameOrange
+                    color = InkBlack
                 )
             }
         }
@@ -177,12 +179,13 @@ fun RecommendedDishCard(
     Card(
         modifier = modifier
             .width(170.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(20.dp))
             .clickable { onCustomiseClick(item) }
             .testTag("recommended_card_${item.id}"),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, Color(0x1FFFFFFF)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        border = BorderStroke(1.5.dp, OutlineBlack),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             // Food Image with robust fallback
@@ -245,15 +248,16 @@ fun RecommendedDishCard(
                     modifier = Modifier
                         .padding(6.dp)
                         .align(Alignment.BottomEnd)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(Color(0xE6141211))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .clip(CircleShape)
+                        .background(SunnyYellow)
+                        .border(1.dp, OutlineBlack, CircleShape)
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = "₹${item.price.toInt()}",
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.ExtraBold,
-                            color = FlameOrange,
+                            fontWeight = FontWeight.Black,
+                            color = InkBlack,
                             fontSize = 11.sp
                         )
                     )
@@ -268,8 +272,8 @@ fun RecommendedDishCard(
             ) {
                 Text(
                     text = item.name,
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                    color = WarmIvory,
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold),
+                    color = InkBlack,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

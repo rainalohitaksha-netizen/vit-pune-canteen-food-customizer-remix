@@ -8,12 +8,16 @@ plugins {
   alias(libs.plugins.google.services)
 }
 
+base {
+  archivesName.set("vit-canteen-remix")
+}
+
 android {
   namespace = "com.example"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.bbqorder.kqzxp"
+    applicationId = "com.vitpune.canteen.remix"
     minSdk = 24
     targetSdk = 36
     versionCode = 6
