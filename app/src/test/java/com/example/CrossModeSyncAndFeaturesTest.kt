@@ -4,11 +4,14 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.model.CustomisedOrderItem
 import com.example.data.model.CustomizationPricingStatus
+import com.example.data.model.DemoCredentials
 import com.example.data.model.OrderStatus
 import com.example.data.model.UserRole
 import com.example.data.repository.OrderRepository
 import com.example.ui.viewmodel.AppMode
 import com.example.ui.viewmodel.RestaurantViewModel
+import com.example.util.GitHubReportUploader
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -176,5 +179,44 @@ class CrossModeSyncAndFeaturesTest {
         assertEquals("Pranav Joshi", vm2.savedStudentName.value)
         assertEquals("Pranav Joshi", vm2.customerName.value)
         assertFalse(vm2.showStudentNamePrompt.value)
+    }
+
+    @Test
+    fun studentLoginDoesNotAssumeAaravSharmaAndPromptsForName() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        context.getSharedPreferences("vit_canteen_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+
+        val authUser = DemoCredentials.authenticate("student", "vit_student")
+        assertNotNull(authUser)
+        assertFalse(authUser!!.displayName.contains("Aarav", ignoreCase = true))
+
+        val vm = RestaurantViewModel()
+        vm.loadSavedStudentName(context)
+        vm.quickDemoLogin(UserRole.STUDENT)
+
+        assertEquals(AppMode.CUSTOMER, vm.currentMode.value)
+        assertEquals("", vm.customerName.value)
+        assertTrue(vm.showStudentNamePrompt.value)
+    }
+
+    @Test
+    fun gitHubReportUploaderConfiguresTargetRepoAndPersistsToken() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        context.getSharedPreferences("vit_canteen_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+
+        assertEquals(
+            "https://github.com/rainalohitaksha-netizen/vit-pune-canteen-revenue-report-storage.git",
+            GitHubReportUploader.REPO_URL
+        )
+
+        val missingTokenResult = GitHubReportUploader.uploadPdf(
+            context = context,
+            fileName = "VIT_Canteen_Report_1.pdf",
+            pdfBytes = "%PDF-1.4".toByteArray()
+        )
+        assertTrue(missingTokenResult.isFailure)
+
+        GitHubReportUploader.saveToken(context, "ghp_test_token_123")
+        assertEquals("ghp_test_token_123", GitHubReportUploader.getToken(context))
     }
 }

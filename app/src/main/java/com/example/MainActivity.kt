@@ -118,6 +118,8 @@ fun RestaurantApp(
     val customerPhone by viewModel.customerPhone.collectAsStateWithLifecycle()
 
     val activeBill by viewModel.activeGeneratedBill.collectAsStateWithLifecycle()
+    val isUploadingReport by viewModel.isUploadingReport.collectAsStateWithLifecycle()
+    val reportUploadStatus by viewModel.reportUploadStatus.collectAsStateWithLifecycle()
     val orders by viewModel.orders.collectAsStateWithLifecycle()
     val activeOrdersCount by viewModel.activeOrdersCount.collectAsStateWithLifecycle()
     val isWaitlistActive by viewModel.isWaitlistActive.collectAsStateWithLifecycle()
@@ -453,7 +455,9 @@ fun RestaurantApp(
         AdminRevenueReportDialog(
             isOpen = isRevenueReportOpen,
             report = activeRevenueReport,
-            onUploadToFirebase = { report -> viewModel.uploadRevenueReport(report) },
+            isUploading = isUploadingReport,
+            uploadStatus = reportUploadStatus,
+            onUploadToFirebase = { report -> viewModel.uploadRevenueReport(context, report) },
             onDismiss = { viewModel.dismissRevenueReport() }
         )
 

@@ -15,7 +15,7 @@ data class AuthUser(
 
 object DemoCredentials {
     private val VALID_CREDENTIALS = mapOf(
-        "student" to Triple(setOf("vit_student", "student"), UserRole.STUDENT, "Aarav Sharma (Student)"),
+        "student" to Triple(setOf("vit_student", "student"), UserRole.STUDENT, "VIT Student"),
         "cook" to Triple(setOf("vit_cook", "cook", "chef", "vit_chef"), UserRole.CHEF, "Chef Shinde (Canteen Kitchen)"),
         "chef" to Triple(setOf("vit_cook", "cook", "chef", "vit_chef"), UserRole.CHEF, "Chef Shinde (Canteen Kitchen)"),
         "admin" to Triple(setOf("vit_admin", "admin"), UserRole.ADMIN, "VIT Canteen Manager (Admin)")

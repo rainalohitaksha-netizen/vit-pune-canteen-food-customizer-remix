@@ -131,7 +131,7 @@ fun StudentNamePromptDialog(
                         errorMsg = null
                     },
                     label = { Text("Your Full Name") },
-                    placeholder = { Text("e.g. Aarav Sharma") },
+                    placeholder = { Text("Enter your full name") },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()

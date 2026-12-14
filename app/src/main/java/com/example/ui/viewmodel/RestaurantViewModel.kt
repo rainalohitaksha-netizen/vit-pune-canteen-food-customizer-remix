@@ -14,6 +14,7 @@ import com.example.data.model.OrderStatus
 import com.example.data.model.RestaurantOrder
 import com.example.data.model.StudentFeedback
 import com.example.data.repository.OrderRepository
+import com.example.util.GitHubReportUploader
 import com.example.util.MonthlyRevenueReport
 import com.example.util.RevenueReportGenerator
 import com.google.firebase.Firebase
@@ -184,6 +185,13 @@ class RestaurantViewModel : ViewModel() {
 
     private val _feedbackSubmitted = MutableStateFlow(false)
     val feedbackSubmitted: StateFlow<Boolean> = _feedbackSubmitted.asStateFlow()
+
+    // Admin Revenue Report Upload state
+    private val _isUploadingReport = MutableStateFlow(false)
+    val isUploadingReport: StateFlow<Boolean> = _isUploadingReport.asStateFlow()
+
+    private val _reportUploadStatus = MutableStateFlow<String?>(null)
+    val reportUploadStatus: StateFlow<String?> = _reportUploadStatus.asStateFlow()
 
     // Notification events for new orders (CHEF / ADMIN will trigger push notifications)
     private val _notifyNewOrder = MutableSharedFlow<RestaurantOrder>(extraBufferCapacity = 64)
@@ -531,7 +539,7 @@ class RestaurantViewModel : ViewModel() {
                         _customerName.value = savedName
                         _showStudentNamePrompt.value = false
                     } else {
-                        _customerName.value = user.displayName
+                        _customerName.value = ""
                         _showStudentNamePrompt.value = true
                     }
                 }
@@ -604,12 +612,33 @@ class RestaurantViewModel : ViewModel() {
 
     fun dismissRevenueReport() {
         _isRevenueReportOpen.value = false
+        _reportUploadStatus.value = null
     }
 
-    fun uploadRevenueReport(report: MonthlyRevenueReport) {
+    fun uploadRevenueReport(context: Context, report: MonthlyRevenueReport) {
+        if (_isUploadingReport.value) return
         viewModelScope.launch {
+            _isUploadingReport.value = true
+            _reportUploadStatus.value = "Uploading ${report.fileName} to Firestore & GitHub..."
+            // 1. Push report summary to Firestore
             repository.uploadMonthlyReport(report.toFirestoreMap())
-            showTransientStatus("Report ${report.fileName} uploaded to Firebase!")
+
+            // 2. Generate PDF bytes and push to GitHub storage repository
+            val githubResult = runCatching {
+                val pdfBytes = RevenueReportGenerator.generatePdfBytes(report)
+                GitHubReportUploader.uploadPdf(context, report.fileName, pdfBytes)
+            }.getOrElse { Result.failure(it) }
+
+            githubResult.onSuccess { repoPath ->
+                val msg = "✓ Uploaded ${report.fileName} to Firestore & GitHub ($repoPath)"
+                _reportUploadStatus.value = msg
+                showTransientStatus(msg)
+            }.onFailure { err ->
+                val msg = "✓ Uploaded to Firestore, but GitHub PDF upload failed: ${err.message}"
+                _reportUploadStatus.value = msg
+                showTransientStatus(msg)
+            }
+            _isUploadingReport.value = false
         }
     }
 

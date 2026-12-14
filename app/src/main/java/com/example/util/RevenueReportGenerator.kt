@@ -13,6 +13,7 @@ import android.provider.MediaStore
 import android.util.Log
 import com.example.data.model.OrderStatus
 import com.example.data.model.RestaurantOrder
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
@@ -444,6 +445,18 @@ object RevenueReportGenerator {
         paint.isFakeBoldText = false
         canvas.drawText("VIT Pune Canteen Order & Customizer Management System", 30f, pageHeight - 20f, paint)
         canvas.drawText("Page $pageNum", 515f, pageHeight - 20f, paint)
+    }
+
+    fun generatePdfBytes(report: MonthlyRevenueReport): ByteArray {
+        val document = generatePdfDocument(report)
+        return try {
+            ByteArrayOutputStream().use { baos ->
+                document.writeTo(baos)
+                baos.toByteArray()
+            }
+        } finally {
+            document.close()
+        }
     }
 
     /**
