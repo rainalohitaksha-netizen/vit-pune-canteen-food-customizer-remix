@@ -24,8 +24,6 @@ android {
     versionName = "1.5"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    val githubReportToken = (System.getenv("GITHUB_REPORT_TOKEN") ?: "").replace("\"", "\\\"")
-    buildConfigField("String", "GITHUB_REPORT_TOKEN", "\"$githubReportToken\"")
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,

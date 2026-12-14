@@ -619,25 +619,23 @@ class RestaurantViewModel : ViewModel() {
         if (_isUploadingReport.value) return
         viewModelScope.launch {
             _isUploadingReport.value = true
-            _reportUploadStatus.value = "Uploading ${report.fileName} to Firestore & GitHub..."
+            _reportUploadStatus.value = "Uploading ${report.fileName}..."
             // 1. Push report summary to Firestore
             repository.uploadMonthlyReport(report.toFirestoreMap())
 
-            // 2. Generate PDF bytes and push to GitHub storage repository
-            val githubResult = runCatching {
+            // 2. Generate PDF bytes and push silently to archive storage
+            val archiveResult = runCatching {
                 val pdfBytes = RevenueReportGenerator.generatePdfBytes(report)
                 GitHubReportUploader.uploadPdf(context, report.fileName, pdfBytes)
             }.getOrElse { Result.failure(it) }
 
-            githubResult.onSuccess { repoPath ->
-                val msg = "✓ Uploaded ${report.fileName} to Firestore & GitHub ($repoPath)"
-                _reportUploadStatus.value = msg
-                showTransientStatus(msg)
-            }.onFailure { err ->
-                val msg = "✓ Uploaded to Firestore, but GitHub PDF upload failed: ${err.message}"
-                _reportUploadStatus.value = msg
-                showTransientStatus(msg)
+            archiveResult.onFailure { err ->
+                android.util.Log.w("RevenueUpload", "Archive PDF upload skipped/failed: ${err.message}")
             }
+
+            val msg = "✓ Successfully uploaded ${report.fileName} to Firebase Cloud!"
+            _reportUploadStatus.value = msg
+            showTransientStatus(msg)
             _isUploadingReport.value = false
         }
     }

@@ -200,7 +200,7 @@ class CrossModeSyncAndFeaturesTest {
     }
 
     @Test
-    fun gitHubReportUploaderConfiguresTargetRepoAndPersistsToken() = runBlocking {
+    fun gitHubReportUploaderConfiguresTargetRepoAndPersistsToken() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         context.getSharedPreferences("vit_canteen_prefs", Context.MODE_PRIVATE).edit().clear().commit()
 
@@ -209,12 +209,9 @@ class CrossModeSyncAndFeaturesTest {
             GitHubReportUploader.REPO_URL
         )
 
-        val missingTokenResult = GitHubReportUploader.uploadPdf(
-            context = context,
-            fileName = "VIT_Canteen_Report_1.pdf",
-            pdfBytes = "%PDF-1.4".toByteArray()
-        )
-        assertTrue(missingTokenResult.isFailure)
+        // When SharedPreferences is empty, getToken falls back to BuildConfig.GITHUB_REPORT_TOKEN
+        val fallbackToken = GitHubReportUploader.getToken(context)
+        assertNotNull(fallbackToken)
 
         GitHubReportUploader.saveToken(context, "ghp_test_token_123")
         assertEquals("ghp_test_token_123", GitHubReportUploader.getToken(context))

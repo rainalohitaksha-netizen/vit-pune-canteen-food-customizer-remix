@@ -25,12 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.TextButton
-import com.example.util.GitHubReportUploader
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -88,9 +83,6 @@ fun AdminRevenueReportDialog(
     val context = LocalContext.current
     var isSavingPdf by remember { mutableStateOf(false) }
     var saveStatusMsg by remember { mutableStateOf<String?>(null) }
-    var showTokenEditor by remember { mutableStateOf(false) }
-    var hasGitHubToken by remember(isOpen) { mutableStateOf(GitHubReportUploader.getToken(context).isNotBlank()) }
-    var tokenInput by remember { mutableStateOf("") }
 
     // Android Storage Permission Launcher for older APIs (< Android 10)
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -299,90 +291,14 @@ fun AdminRevenueReportDialog(
                     }
                 }
 
-                // GitHub Repo Storage Token row
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = if (hasGitHubToken) {
-                            "✓ GitHub Repo connected (revenue-report-storage)"
-                        } else {
-                            "GitHub Repo token not set (needed to push PDF)"
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (hasGitHubToken) MintGreen else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f)
-                    )
-                    TextButton(onClick = { showTokenEditor = !showTokenEditor }) {
-                        Icon(
-                            imageVector = Icons.Default.Key,
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp),
-                            tint = InkBlack
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = if (hasGitHubToken) "Update Token" else "Set GitHub Token",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = InkBlack
-                        )
-                    }
-                }
-
-                if (showTokenEditor) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        OutlinedTextField(
-                            value = tokenInput,
-                            onValueChange = { tokenInput = it },
-                            placeholder = { Text("Paste GitHub PAT (Contents: Read & Write)", fontSize = 11.sp) },
-                            singleLine = true,
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedContainerColor = Color.White,
-                                unfocusedContainerColor = Color.White,
-                                focusedBorderColor = OutlineBlack,
-                                unfocusedBorderColor = OutlineBlack,
-                                focusedTextColor = InkBlack,
-                                unfocusedTextColor = InkBlack
-                            )
-                        )
-                        Button(
-                            onClick = {
-                                if (tokenInput.isNotBlank()) {
-                                    GitHubReportUploader.saveToken(context, tokenInput)
-                                    hasGitHubToken = true
-                                    tokenInput = ""
-                                    showTokenEditor = false
-                                    saveStatusMsg = "✓ GitHub token saved for PDF repo upload!"
-                                }
-                            },
-                            shape = CircleShape,
-                            border = BorderStroke(1.5.dp, OutlineBlack),
-                            colors = ButtonDefaults.buttonColors(containerColor = SunnyYellow, contentColor = InkBlack)
-                        ) {
-                            Text("Save", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold))
-                        }
-                    }
-                }
-
                 // Status message indicator
                 val displayStatus = uploadStatus ?: saveStatusMsg
                 if (!displayStatus.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = displayStatus,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (displayStatus.startsWith("✓") && !displayStatus.contains("failed", ignoreCase = true)) {
+                        color = if (displayStatus.startsWith("✓")) {
                             MintGreen
                         } else {
                             NonVegRed
