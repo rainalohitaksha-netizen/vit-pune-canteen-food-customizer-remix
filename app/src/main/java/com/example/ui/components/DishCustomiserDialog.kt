@@ -56,6 +56,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.model.MenuCategory
 import com.example.data.model.MenuItem
 import androidx.compose.foundation.BorderStroke
 import com.example.ui.theme.CoralBg
@@ -311,49 +312,93 @@ fun DishCustomiserDialog(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // SECTION 2: SPICE PREFERENCE
-            Text(
-                text = "Spice Intensity",
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.ExtraBold
-                ),
-                color = InkBlack
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                listOf("Mild", "Normal", "Spicy", "Extra Fiery").forEach { spice ->
-                    val isSelected = spicePreference == spice
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(CircleShape)
-                            .background(
-                                if (isSelected) SunnyYellow else Color.White
+            // SECTION 2: DRINK SWEETNESS OR SPICE PREFERENCE (only when applicable)
+            if (item.category == MenuCategory.DRINKS) {
+                Text(
+                    text = "Sweetness Level",
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.ExtraBold
+                    ),
+                    color = InkBlack
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf("No Sugar", "Less Sugar", "Normal Sugar", "Extra Sweet").forEach { level ->
+                        val isSelected = spicePreference == level
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(CircleShape)
+                                .background(
+                                    if (isSelected) SunnyYellow else Color.White
+                                )
+                                .border(
+                                    1.5.dp,
+                                    OutlineBlack,
+                                    CircleShape
+                                )
+                                .clickable { onSpicePreferenceChange(level) }
+                                .padding(vertical = 8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = level,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                                    fontSize = 10.sp
+                                ),
+                                color = InkBlack
                             )
-                            .border(
-                                1.5.dp,
-                                OutlineBlack,
-                                CircleShape
-                            )
-                            .clickable { onSpicePreferenceChange(spice) }
-                            .padding(vertical = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = spice,
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold
-                            ),
-                            color = InkBlack
-                        )
+                        }
                     }
                 }
+                Spacer(modifier = Modifier.height(16.dp))
+            } else if (item.spiciness > 0) {
+                Text(
+                    text = "Spice Intensity",
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.ExtraBold
+                    ),
+                    color = InkBlack
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf("Mild", "Normal", "Spicy", "Extra Fiery").forEach { spice ->
+                        val isSelected = spicePreference == spice
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(CircleShape)
+                                .background(
+                                    if (isSelected) SunnyYellow else Color.White
+                                )
+                                .border(
+                                    1.5.dp,
+                                    OutlineBlack,
+                                    CircleShape
+                                )
+                                .clickable { onSpicePreferenceChange(spice) }
+                                .padding(vertical = 8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = spice,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold
+                                ),
+                                color = InkBlack
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(16.dp))
             }
-
-            Spacer(modifier = Modifier.height(16.dp))
 
             // SECTION 3: MESSAGE FOR THE CHEF
             Column(
@@ -394,14 +439,43 @@ fun DishCustomiserDialog(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    val quickTags = listOf(
-                        "Extra Crispy Pav",
-                        "Separate Tarri / Rassa",
-                        "Pack in Parcel",
-                        "Less Butter / Oil",
-                        "No Green Chillies",
-                        "Extra Chutney"
-                    )
+                    val quickTags = when (item.category) {
+                        MenuCategory.DRINKS -> listOf(
+                            "Less Sugar",
+                            "Extra Hot",
+                            "Strong / Kadak",
+                            "Extra Ginger (Aale)",
+                            "Pack in Parcel"
+                        )
+                        MenuCategory.BREAKFAST, MenuCategory.SOUTH_INDIAN -> listOf(
+                            "Extra Chutney",
+                            "Extra Sambar",
+                            "Crispy Preparation",
+                            "Less Butter / Oil",
+                            "Pack in Parcel"
+                        )
+                        MenuCategory.SNACKS -> listOf(
+                            "Extra Chutney",
+                            "Extra Crispy",
+                            "Less Butter / Oil",
+                            "No Green Chillies",
+                            "Pack in Parcel"
+                        )
+                        MenuCategory.CHINESE, MenuCategory.SIDES -> listOf(
+                            "Less Sauce / Gravy",
+                            "Extra Crunchy",
+                            "Extra Dip / Mayo",
+                            "Less Oil",
+                            "Pack in Parcel"
+                        )
+                        else -> listOf(
+                            "Less Oil / Ghee",
+                            "Extra Butter on Roti",
+                            "No Green Chillies",
+                            "Extra Onion & Lemon",
+                            "Pack in Parcel"
+                        )
+                    }
                     quickTags.forEach { tag ->
                         Box(
                             modifier = Modifier

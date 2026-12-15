@@ -299,9 +299,10 @@ class RestaurantViewModel : ViewModel() {
         _customiseQuantity.value = 1
         _excludedIngredients.value = emptySet()
         _chefNote.value = ""
-        _spicePreference.value = when (item.spiciness) {
-            0 -> "Mild"
-            3 -> "Extra Fiery"
+        _spicePreference.value = when {
+            item.category == MenuCategory.DRINKS -> "Normal Sugar"
+            item.spiciness == 0 -> "Standard"
+            item.spiciness == 3 -> "Extra Fiery"
             else -> "Normal"
         }
     }
