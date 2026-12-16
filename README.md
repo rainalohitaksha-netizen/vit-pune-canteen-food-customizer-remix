@@ -89,7 +89,7 @@ The app includes built-in demo profiles with one-tap sign-in:
      ```bash
      cp .env.example .env
      ```
-   - (Optional) Set your `GEMINI_API_KEY` in `.env` if leveraging AI assistance features.
+   - (Optional) Configure environment properties in `.env` if needed.
 
 4. **Build & Run**:
    - Select an Android emulator or connect a physical device via USB debugging.

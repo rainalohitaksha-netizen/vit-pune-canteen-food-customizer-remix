@@ -428,7 +428,7 @@ fun LoginScreen(
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "VIT Canteen System • Powered by Codex ChatGPT",
+                text = "VIT Pune Canteen • Campus Kitchen Portal",
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium

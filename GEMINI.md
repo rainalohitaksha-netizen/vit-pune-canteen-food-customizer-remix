@@ -1,4 +1,4 @@
-# Antigravity Workspace Configuration: VIT Pune Canteen
+# Workspace Configuration: VIT Pune Canteen
 
 ## Project Overview
 - **Name**: VIT Pune Canteen Order, Customiser & Chef Portal (`vit-pune-canteen`)
@@ -14,7 +14,7 @@
 - `app/src/main/java/`: Main application source code (UI, ViewModels, Repository, Models).
 - `app/build.gradle.kts`: Android application build configuration.
 - `firebase.json` & `firestore.rules`: Firebase configuration for cloud synchronization.
-- `.env.example`: Template for Gemini API and cloud configuration keys.
+- `.env.example`: Template for environment configuration keys.
 
 ## Development Guidelines
 - Always verify Compose UI states with both Customer Mode and Chef Mode in mind.

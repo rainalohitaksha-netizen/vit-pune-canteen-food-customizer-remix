@@ -318,7 +318,7 @@ fun OnlineSyncDialog(
 
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Sync Architecture: Codex ChatGPT Engine",
+                        text = "Sync Architecture: Cloud Realtime Sync",
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
