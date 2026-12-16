@@ -17,6 +17,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
+import java.security.SecureRandom
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -88,6 +89,19 @@ object RevenueReportGenerator {
     private const val TAG = "RevenueReportGen"
     private const val PREFS_NAME = "vit_canteen_report_prefs"
     private const val KEY_GENERATION_COUNTER = "pdf_generation_counter"
+    private val secureRandom = SecureRandom()
+
+    /**
+     * Generates a collision-resistant random ID for each revenue report PDF
+     * so reports remain uniquely preserved across app reinstalls.
+     */
+    fun generateRandomReportId(timestampMs: Long = System.currentTimeMillis()): String {
+        val dateStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date(timestampMs))
+        val randomBytes = ByteArray(4)
+        secureRandom.nextBytes(randomBytes)
+        val randomHex = randomBytes.joinToString("") { "%02X".format(it) }
+        return "${dateStamp}_$randomHex"
+    }
 
     /**
      * Gets and automatically increments the generation index 'i', starting with 1.
@@ -114,8 +128,9 @@ object RevenueReportGenerator {
      */
     fun calculateMonthlyReport(context: Context, orders: List<RestaurantOrder>): MonthlyRevenueReport {
         val i = getNextGenerationIndex(context)
-        val fileName = "VitCanteen_revenue($i)"
         val now = System.currentTimeMillis()
+        val randomId = generateRandomReportId(now)
+        val fileName = "VitCanteen_revenue_$randomId"
         val monthYearStr = SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(Date(now))
         val dayFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 

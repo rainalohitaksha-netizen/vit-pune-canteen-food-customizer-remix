@@ -11,6 +11,7 @@ import com.example.data.repository.OrderRepository
 import com.example.ui.viewmodel.AppMode
 import com.example.ui.viewmodel.RestaurantViewModel
 import com.example.util.GitHubReportUploader
+import com.example.util.RevenueReportGenerator
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -215,5 +216,16 @@ class CrossModeSyncAndFeaturesTest {
 
         GitHubReportUploader.saveToken(context, "ghp_test_token_123")
         assertEquals("ghp_test_token_123", GitHubReportUploader.getToken(context))
+    }
+
+    @Test
+    fun monthlyReportGeneratesUniqueRandomFilename() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val report1 = RevenueReportGenerator.calculateMonthlyReport(context, emptyList())
+        val report2 = RevenueReportGenerator.calculateMonthlyReport(context, emptyList())
+
+        assertTrue(report1.fileName.startsWith("VitCanteen_revenue_"))
+        assertFalse(report1.fileName.contains("(1)"))
+        assertFalse(report1.fileName == report2.fileName)
     }
 }
